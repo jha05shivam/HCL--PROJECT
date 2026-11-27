@@ -1,0 +1,6 @@
+check,result
+rows_before_cleaning,1470
+rows_after_cleaning,1470
+exact_duplicate_rows_removed,0
+missing_cells_after_cleaning,0
+duplicate_employee_numbers,0

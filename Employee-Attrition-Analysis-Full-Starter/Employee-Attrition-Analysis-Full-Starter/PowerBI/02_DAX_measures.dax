@@ -1,0 +1,48 @@
+-- Create these measures in Power BI.
+Total Employees =
+COUNTROWS('cleaned_employee_attrition')
+
+Employees Left =
+CALCULATE(
+    COUNTROWS('cleaned_employee_attrition'),
+    'cleaned_employee_attrition'[Attrition] = "Yes"
+)
+
+Active Employees =
+CALCULATE(
+    COUNTROWS('cleaned_employee_attrition'),
+    'cleaned_employee_attrition'[Attrition] = "No"
+)
+
+Attrition Rate =
+DIVIDE([Employees Left], [Total Employees], 0)
+
+Average Age =
+AVERAGE('cleaned_employee_attrition'[Age])
+
+Average Monthly Income =
+AVERAGE('cleaned_employee_attrition'[MonthlyIncome])
+
+Average Tenure =
+AVERAGE('cleaned_employee_attrition'[YearsAtCompany])
+
+-- Optional calculated columns for slicers / segmentation:
+Tenure Band =
+SWITCH(
+    TRUE(),
+    'cleaned_employee_attrition'[YearsAtCompany] <= 1, "0-1 years",
+    'cleaned_employee_attrition'[YearsAtCompany] <= 3, "2-3 years",
+    'cleaned_employee_attrition'[YearsAtCompany] <= 5, "4-5 years",
+    'cleaned_employee_attrition'[YearsAtCompany] <= 10, "6-10 years",
+    "10+ years"
+)
+
+Age Band =
+SWITCH(
+    TRUE(),
+    'cleaned_employee_attrition'[Age] < 25, "Under 25",
+    'cleaned_employee_attrition'[Age] < 35, "25-34",
+    'cleaned_employee_attrition'[Age] < 45, "35-44",
+    'cleaned_employee_attrition'[Age] < 55, "45-54",
+    "55+"
+)
